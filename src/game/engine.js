@@ -124,6 +124,15 @@ export function updateGameState(state, keys, dt, callbacks) {
 
   // Oxygen drain
   state.oxygen = Math.max(0, state.oxygen - level.drainRate * dt)
+
+  // Gentle oxygen drain if standing inside a steam leak area (no sudden burst)
+  for (const leak of level.steamLeaks || []) {
+    const dist = Math.hypot(player.x - leak.x, player.y - leak.y)
+    if (dist < player.r + leak.r) {
+      state.oxygen = Math.max(0, state.oxygen - 4 * dt)
+    }
+  }
+
   if (state.oxygen <= 0) {
     callbacks.onGameOver()
     return
@@ -714,6 +723,29 @@ export function renderGame(ctx, state, width, height) {
     ctx.shadowColor = '#facc15'
     ctx.shadowBlur = 12
     ctx.fillRect(-10, -10, 20, 20)
+    ctx.restore()
+  }
+
+  // Steam leak areas (simple animated steam clouds, easy to avoid)
+  for (let i = 0; i < (level.steamLeaks || []).length; i++) {
+    const leak = level.steamLeaks[i]
+    ctx.save()
+    ctx.translate(leak.x, leak.y)
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)'
+    ctx.setLineDash([5, 5])
+    ctx.lineWidth = 1.5
+    ctx.beginPath()
+    ctx.arc(0, 0, leak.r, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.setLineDash([])
+
+    for (let j = 0; j < 3; j++) {
+      const phase = (time * 0.9 + i * 0.4 + j * 0.33) % 1
+      ctx.fillStyle = `rgba(226, 232, 240, ${(1 - phase) * 0.3})`
+      ctx.beginPath()
+      ctx.arc((j - 1) * 10, -phase * 24, 8 + phase * 14, 0, Math.PI * 2)
+      ctx.fill()
+    }
     ctx.restore()
   }
 

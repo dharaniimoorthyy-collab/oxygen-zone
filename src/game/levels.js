@@ -110,6 +110,11 @@ export const LEVELS = [
       { x: 660, y: 520, w: 76, h: 56, type: 'machine' },
       { x: 1240, y: 520, w: 72, h: 52, type: 'generator' },
     ],
+    steamLeaks: [
+      { x: 440, y: 200, r: 34 },
+      { x: 1040, y: 400, r: 36 },
+      { x: 1440, y: 880, r: 34 },
+    ],
   },
   {
     id: 3,
