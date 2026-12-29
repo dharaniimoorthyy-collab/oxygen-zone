@@ -271,7 +271,22 @@ export function renderGame(ctx, state, width, height) {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.16)'
         ctx.fillRect(x + 5, y + 5, 2, 2)
         ctx.fillRect(x + tileSize - 7, y + tileSize - 7, 2, 2)
-      } else if (obs.type === 'generator' || obs.type === 'machine') {
+      } else if (obs.type === 'damagedO2') {
+      // Damaged oxygen cylinder (muted grey/red, no blue glow)
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#64748b'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#991b1b'
+      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
+      // Dent/crack line
+      ctx.strokeStyle = '#0f172a'
+      ctx.beginPath()
+      ctx.moveTo(obs.x + 6, obs.y + 22)
+      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
+      ctx.stroke()
+    } else if (obs.type === 'generator' || obs.type === 'machine') {
       // Solid damaged generator / industrial machine
       ctx.fillStyle = '#292524'
       ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
@@ -566,6 +581,21 @@ export function renderGame(ctx, state, width, height) {
       ctx.lineTo(6, 4)
       ctx.stroke()
       ctx.restore()
+    } else if (obs.type === 'damagedO2') {
+      // Damaged oxygen cylinder (muted grey/red, no blue glow)
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#64748b'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#991b1b'
+      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
+      // Dent/crack line
+      ctx.strokeStyle = '#0f172a'
+      ctx.beginPath()
+      ctx.moveTo(obs.x + 6, obs.y + 22)
+      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
+      ctx.stroke()
     } else if (obs.type === 'generator' || obs.type === 'machine') {
       // Solid damaged generator / industrial machine
       ctx.fillStyle = '#292524'
@@ -629,6 +659,21 @@ export function renderGame(ctx, state, width, height) {
       ctx.fillStyle = '#f59e0b'
       ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
       ctx.fillRect(obs.x + 4, obs.y + obs.h - 14, obs.w - 8, 6)
+    } else if (obs.type === 'damagedO2') {
+      // Damaged oxygen cylinder (muted grey/red, no blue glow)
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#64748b'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#991b1b'
+      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
+      // Dent/crack line
+      ctx.strokeStyle = '#0f172a'
+      ctx.beginPath()
+      ctx.moveTo(obs.x + 6, obs.y + 22)
+      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
+      ctx.stroke()
     } else if (obs.type === 'generator' || obs.type === 'machine') {
       // Solid damaged generator / industrial machine
       ctx.fillStyle = '#292524'
@@ -686,6 +731,21 @@ export function renderGame(ctx, state, width, height) {
       ctx.strokeStyle = '#d97706'
       ctx.lineWidth = 2
       ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+    } else if (obs.type === 'damagedO2') {
+      // Damaged oxygen cylinder (muted grey/red, no blue glow)
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#64748b'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#991b1b'
+      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
+      // Dent/crack line
+      ctx.strokeStyle = '#0f172a'
+      ctx.beginPath()
+      ctx.moveTo(obs.x + 6, obs.y + 22)
+      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
+      ctx.stroke()
     } else if (obs.type === 'generator' || obs.type === 'machine') {
       // Solid damaged generator / industrial machine
       ctx.fillStyle = '#292524'
@@ -731,6 +791,21 @@ export function renderGame(ctx, state, width, height) {
       rad.addColorStop(0, isOrange ? `rgba(249, 115, 22, ${0.32 * emergencyPulse})` : `rgba(250, 204, 21, ${0.32 * emergencyPulse})`)
       rad.addColorStop(0.5, isOrange ? `rgba(234, 88, 12, ${0.12 * emergencyPulse})` : `rgba(234, 179, 8, ${0.12 * emergencyPulse})`)
       rad.addColorStop(1, 'rgba(234, 88, 12, 0)')
+    } else if (obs.type === 'damagedO2') {
+      // Damaged oxygen cylinder (muted grey/red, no blue glow)
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#64748b'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#991b1b'
+      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
+      // Dent/crack line
+      ctx.strokeStyle = '#0f172a'
+      ctx.beginPath()
+      ctx.moveTo(obs.x + 6, obs.y + 22)
+      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
+      ctx.stroke()
     } else if (obs.type === 'generator' || obs.type === 'machine') {
       // Solid damaged generator / industrial machine
       ctx.fillStyle = '#292524'
