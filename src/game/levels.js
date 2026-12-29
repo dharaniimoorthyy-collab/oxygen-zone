@@ -64,7 +64,7 @@ export const LEVELS = [
       accent: '#c084fc',
     },
     spawn: { x: 130, y: 600 },
-    exit: { x: 1650, y: 600, r: 36 },
+    exit: { x: 1710, y: 1060, r: 36 },
     walls: [
       { x: 300, y: 160, w: 40, h: 360 },
       { x: 300, y: 680, w: 40, h: 360 },
