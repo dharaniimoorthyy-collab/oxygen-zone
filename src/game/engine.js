@@ -433,22 +433,35 @@ export function renderGame(ctx, state, width, height) {
   ctx.fillText(allCores ? 'EXIT' : 'LOCKED', 0, 0)
   ctx.restore()
 
-  // Oxygen Tanks
+  // Oxygen Tanks (with noticeable blue glowing effects)
   for (const tank of state.tanks) {
     if (tank.collected) continue
     const bob = Math.sin(time * 3 + tank.id) * 4
+    const glowPulse = 0.75 + 0.25 * Math.sin(time * 4.5 + tank.id)
     ctx.save()
     ctx.translate(tank.x, tank.y + bob)
+
+    // Outer blue radial glow
+    const o2Glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 38)
+    o2Glow.addColorStop(0, `rgba(56, 189, 248, ${0.55 * glowPulse})`)
+    o2Glow.addColorStop(0.5, `rgba(14, 165, 233, ${0.22 * glowPulse})`)
+    o2Glow.addColorStop(1, 'rgba(14, 165, 233, 0)')
+    ctx.fillStyle = o2Glow
     ctx.beginPath()
-    ctx.arc(0, 0, 15, 0, Math.PI * 2)
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.2)'
+    ctx.arc(0, 0, 38, 0, Math.PI * 2)
     ctx.fill()
-    ctx.lineWidth = 2
-    ctx.strokeStyle = '#38bdf8'
+
+    // Canister body
+    ctx.beginPath()
+    ctx.arc(0, 0, 16, 0, Math.PI * 2)
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.35)'
+    ctx.fill()
+    ctx.lineWidth = 2.5
+    ctx.strokeStyle = '#7dd3fc'
     ctx.stroke()
 
-    ctx.fillStyle = '#e0f2fe'
-    ctx.font = 'bold 11px Inter, sans-serif'
+    ctx.fillStyle = '#f0f9ff'
+    ctx.font = 'bold 12px Inter, sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText('O₂', 0, 1)
