@@ -1006,17 +1006,17 @@ export function renderGame(ctx, state, width, height) {
 
   // Player glow
   ctx.beginPath()
-  ctx.arc(0, 0, player.r + 8, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.16)'
+  ctx.arc(0, 0, player.r + 12, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.28)'
   ctx.fill()
 
   // Diver/Explorer body
   ctx.beginPath()
   ctx.arc(0, 0, player.r, 0, Math.PI * 2)
-  ctx.fillStyle = '#e0f2fe'
+  ctx.fillStyle = '#ffffff'
   ctx.fill()
-  ctx.lineWidth = 3
-  ctx.strokeStyle = palette.accent
+  ctx.lineWidth = 3.5
+  ctx.strokeStyle = '#38bdf8'
   ctx.stroke()
 
   // Visor
