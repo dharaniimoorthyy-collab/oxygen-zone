@@ -94,10 +94,15 @@ export const LEVELS = [
       { x: 1300, y: 580, r: 28, vx: 0, vy: -90, range: 200, originY: 580 },
     ],
     obstacles: [
+      { x: 220, y: 540, w: 56, h: 56, type: 'box' },
       { x: 420, y: 780, w: 76, h: 34, type: 'brokenTable' },
-      { x: 720, y: 360, w: 42, h: 42, type: 'box' },
-      { x: 1020, y: 760, w: 42, h: 42, type: 'box' },
+      { x: 460, y: 480, w: 58, h: 48, type: 'box' },
+      { x: 720, y: 360, w: 54, h: 54, type: 'box' },
+      { x: 740, y: 820, w: 60, h: 50, type: 'box' },
+      { x: 1020, y: 760, w: 56, h: 56, type: 'box' },
+      { x: 1260, y: 420, w: 58, h: 50, type: 'box' },
       { x: 1520, y: 420, w: 76, h: 34, type: 'brokenTable' },
+      { x: 1540, y: 720, w: 56, h: 56, type: 'box' },
     ],
   },
   {
