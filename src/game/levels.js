@@ -103,6 +103,9 @@ export const LEVELS = [
       { x: 1260, y: 420, w: 58, h: 50, type: 'box' },
       { x: 1520, y: 420, w: 76, h: 34, type: 'brokenTable' },
       { x: 1540, y: 720, w: 56, h: 56, type: 'box' },
+      { x: 380, y: 240, w: 110, h: 22, type: 'pipe' },
+      { x: 960, y: 540, w: 26, h: 110, type: 'beam' },
+      { x: 1220, y: 720, w: 110, h: 22, type: 'pipe' },
     ],
   },
   {

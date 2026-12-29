@@ -456,6 +456,25 @@ export function renderGame(ctx, state, width, height) {
       ctx.moveTo(obs.x + obs.w - 4, obs.y + 4)
       ctx.lineTo(obs.x + 4, obs.y + obs.h - 4)
       ctx.stroke()
+    } else if (obs.type === 'pipe') {
+      // Damaged pipe obstacle
+      ctx.fillStyle = '#78350f'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#d97706'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#451a03'
+      ctx.fillRect(obs.x + 8, obs.y + 4, obs.w - 16, Math.max(4, obs.h - 8))
+    } else if (obs.type === 'beam') {
+      // Fallen metal structure / I-beam
+      ctx.fillStyle = '#3f3f46'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#a1a1aa'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
+      ctx.fillRect(obs.x + 4, obs.y + obs.h - 14, obs.w - 8, 6)
     } else {
       // Broken table
       ctx.fillStyle = '#475569'
