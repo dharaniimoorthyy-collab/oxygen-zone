@@ -476,6 +476,63 @@ export function renderGame(ctx, state, width, height) {
       ctx.arc(g.x + g.w / 2, g.y + g.h / 2, 16, 0, Math.PI * 2)
       ctx.fill()
     }
+
+    // Broken electrical panels with sparks & smoke effects
+    const panels = [
+      { x: 380, y: 500 },
+      { x: 1020, y: 840 },
+      { x: 1620, y: 520 },
+    ]
+    for (let i = 0; i < panels.length; i++) {
+      const p = panels[i]
+      ctx.fillStyle = '#1f2937'
+      ctx.fillRect(p.x, p.y, 34, 24)
+      ctx.strokeStyle = '#fb7185'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(p.x, p.y, 34, 24)
+
+      // Flickering spark
+      if (Math.sin(time * 18 + i * 3) > 0.35) {
+        ctx.strokeStyle = '#fde047'
+        ctx.lineWidth = 1.5
+        ctx.beginPath()
+        ctx.moveTo(p.x + 17, p.y + 12)
+        ctx.lineTo(p.x + 25, p.y + 4)
+        ctx.lineTo(p.x + 20, p.y + 16)
+        ctx.stroke()
+      }
+
+      // Rising dark smoke puff
+      const smokePhase = (time * 0.8 + i * 0.5) % 1
+      ctx.fillStyle = `rgba(148, 163, 184, ${(1 - smokePhase) * 0.25})`
+      ctx.beginPath()
+      ctx.arc(p.x + 17 + smokePhase * 12, p.y - smokePhase * 28, 7 + smokePhase * 14, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Damaged glass shards & warning signs
+    const coreSigns = [
+      { x: 350, y: 120, text: 'CRITICAL' },
+      { x: 990, y: 420, text: 'CORE LEAK' },
+      { x: 1590, y: 180, text: 'EVACUATE' },
+    ]
+    for (const s of coreSigns) {
+      const flicker = Math.sin(time * 10) > -0.6 ? 1 : 0.35
+      ctx.globalAlpha = flicker
+      ctx.fillStyle = '#f43f5e'
+      ctx.fillRect(s.x, s.y, 64, 18)
+      ctx.strokeStyle = '#fff1f2'
+      ctx.lineWidth = 1.2
+      ctx.strokeRect(s.x, s.y, 64, 18)
+      ctx.fillStyle = '#fff1f2'
+      ctx.font = 'bold 9px Inter, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(s.text, s.x + 32, s.y + 9)
+      ctx.globalAlpha = 1
+    }
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'alphabetic'
   }
 
   // Damaged floor panels & small pieces of debris (clean, non-blocking)
