@@ -228,35 +228,94 @@ export function renderGame(ctx, state, width, height) {
   )
   ctx.translate(-camX, -camY)
 
-  // Subtle grid
-  ctx.strokeStyle = palette.grid
-  ctx.lineWidth = 1
-  const gridSize = 80
-  for (let x = 0; x <= level.worldWidth; x += gridSize) {
-    ctx.beginPath()
-    ctx.moveTo(x, 0)
-    ctx.lineTo(x, level.worldHeight)
-    ctx.stroke()
-  }
-  for (let y = 0; y <= level.worldHeight; y += gridSize) {
-    ctx.beginPath()
-    ctx.moveTo(0, y)
-    ctx.lineTo(level.worldWidth, y)
-    ctx.stroke()
+  // Detailed facility floor tiles & rivets
+  const tileSize = 80
+  const startX = Math.floor(camX / tileSize) * tileSize
+  const endX = Math.min(level.worldWidth, camX + width + tileSize)
+  const startY = Math.floor(camY / tileSize) * tileSize
+  const endY = Math.min(level.worldHeight, camY + height + tileSize)
+
+  for (let x = startX; x < endX; x += tileSize) {
+    for (let y = startY; y < endY; y += tileSize) {
+      const isAlt = ((x / tileSize + y / tileSize) & 1) === 0
+      ctx.fillStyle = isAlt
+        ? 'rgba(255, 255, 255, 0.025)'
+        : 'rgba(0, 0, 0, 0.14)'
+      ctx.fillRect(x + 2, y + 2, tileSize - 4, tileSize - 4)
+
+      // Subtle inner plate seam
+      ctx.strokeStyle = palette.grid
+      ctx.lineWidth = 1
+      ctx.strokeRect(x + 1, y + 1, tileSize - 2, tileSize - 2)
+
+      // Corner rivets
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.16)'
+      ctx.fillRect(x + 6, y + 6, 2, 2)
+      ctx.fillRect(x + tileSize - 8, y + 6, 2, 2)
+      ctx.fillRect(x + 6, y + tileSize - 8, 2, 2)
+      ctx.fillRect(x + tileSize - 8, y + tileSize - 8, 2, 2)
+    }
   }
 
-  // World border
+  // Room boundaries (reinforced perimeter frame)
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)'
+  ctx.lineWidth = 14
+  ctx.strokeRect(7, 7, level.worldWidth - 14, level.worldHeight - 14)
   ctx.strokeStyle = palette.wallBorder
-  ctx.lineWidth = 4
+  ctx.lineWidth = 3
   ctx.strokeRect(0, 0, level.worldWidth, level.worldHeight)
 
-  // Walls
+  // Detailed bulkhead walls
   for (const wall of level.walls) {
+    // Drop shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)'
+    ctx.fillRect(wall.x + 6, wall.y + 6, wall.w, wall.h)
+
+    // Base bulkhead
     ctx.fillStyle = palette.wall
     ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
+
+    // Inner recessed panel
+    if (wall.w > 16 && wall.h > 16) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)'
+      ctx.fillRect(wall.x + 6, wall.y + 6, wall.w - 12, wall.h - 12)
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'
+      ctx.lineWidth = 1
+      ctx.strokeRect(wall.x + 6, wall.y + 6, wall.w - 12, wall.h - 12)
+    }
+
+    // Outer metallic trim
     ctx.strokeStyle = palette.wallBorder
     ctx.lineWidth = 2
     ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+  }
+
+  // Blue emergency lighting along room perimeter & walls
+  const emergencyPulse = 0.55 + 0.45 * Math.sin(time * 3.2)
+  const lightPositions = [
+    { x: level.spawn.x, y: 24 },
+    { x: level.worldWidth * 0.5, y: 24 },
+    { x: level.worldWidth - 140, y: 24 },
+    { x: 24, y: level.worldHeight * 0.5 },
+    { x: level.worldWidth - 24, y: level.worldHeight * 0.5 },
+    { x: level.worldWidth * 0.5, y: level.worldHeight - 24 },
+    { x: level.exit.x, y: level.exit.y },
+  ]
+  for (const light of lightPositions) {
+    const rad = ctx.createRadialGradient(light.x, light.y, 4, light.x, light.y, 170)
+    rad.addColorStop(0, `rgba(56, 189, 248, ${0.26 * emergencyPulse})`)
+    rad.addColorStop(0.5, `rgba(14, 165, 233, ${0.1 * emergencyPulse})`)
+    rad.addColorStop(1, 'rgba(14, 165, 233, 0)')
+    ctx.fillStyle = rad
+    ctx.beginPath()
+    ctx.arc(light.x, light.y, 170, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Emergency light fixture dot
+    ctx.fillStyle = `rgba(125, 211, 252, ${0.6 + 0.4 * emergencyPulse})`
+    ctx.beginPath()
+    ctx.arc(light.x, light.y, 4, 0, Math.PI * 2)
+    ctx.fill()
   }
 
   // Exit Airlock
