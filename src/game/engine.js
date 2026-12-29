@@ -271,39 +271,7 @@ export function renderGame(ctx, state, width, height) {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.16)'
         ctx.fillRect(x + 5, y + 5, 2, 2)
         ctx.fillRect(x + tileSize - 7, y + tileSize - 7, 2, 2)
-      } else if (obs.type === 'damagedO2') {
-      // Damaged oxygen cylinder (muted grey/red, no blue glow)
-      ctx.fillStyle = '#334155'
-      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
-      ctx.strokeStyle = '#64748b'
-      ctx.lineWidth = 2
-      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
-      ctx.fillStyle = '#991b1b'
-      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
-      // Dent/crack line
-      ctx.strokeStyle = '#0f172a'
-      ctx.beginPath()
-      ctx.moveTo(obs.x + 6, obs.y + 22)
-      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
-      ctx.stroke()
-    } else if (obs.type === 'generator' || obs.type === 'machine') {
-      // Solid damaged generator / industrial machine
-      ctx.fillStyle = '#292524'
-      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
-      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
-      ctx.lineWidth = 2
-      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
-      // Hazard stripe
-      ctx.fillStyle = '#f59e0b'
-      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
-      // Turbine / coil core
-      ctx.beginPath()
-      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
-      ctx.fillStyle = '#44403c'
-      ctx.fill()
-      ctx.strokeStyle = '#fb923c'
-      ctx.stroke()
-    } else {
+      } else {
         ctx.fillStyle = isAlt ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.16)'
         ctx.fillRect(x, y, tileSize, tileSize)
         ctx.strokeStyle = palette.grid
@@ -699,38 +667,6 @@ export function renderGame(ctx, state, width, height) {
       ctx.strokeStyle = '#d97706'
       ctx.lineWidth = 2
       ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
-    } else if (obs.type === 'damagedO2') {
-      // Damaged oxygen cylinder (muted grey/red, no blue glow)
-      ctx.fillStyle = '#334155'
-      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
-      ctx.strokeStyle = '#64748b'
-      ctx.lineWidth = 2
-      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
-      ctx.fillStyle = '#991b1b'
-      ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
-      // Dent/crack line
-      ctx.strokeStyle = '#0f172a'
-      ctx.beginPath()
-      ctx.moveTo(obs.x + 6, obs.y + 22)
-      ctx.lineTo(obs.x + obs.w - 6, obs.y + 34)
-      ctx.stroke()
-    } else if (obs.type === 'generator' || obs.type === 'machine') {
-      // Solid damaged generator / industrial machine
-      ctx.fillStyle = '#292524'
-      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
-      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
-      ctx.lineWidth = 2
-      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
-      // Hazard stripe
-      ctx.fillStyle = '#f59e0b'
-      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
-      // Turbine / coil core
-      ctx.beginPath()
-      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
-      ctx.fillStyle = '#44403c'
-      ctx.fill()
-      ctx.strokeStyle = '#fb923c'
-      ctx.stroke()
     } else {
       ctx.fillStyle = palette.wall
       ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
