@@ -222,6 +222,7 @@ export function renderGame(ctx, state, width, height) {
 
   const isLab = level.id === 1
   const isIndustrial = level.id === 2
+  const isCore = level.id === 3
 
   // Background
   ctx.fillStyle = isLab ? '#0b1320' : isIndustrial ? '#0c0a09' : palette.bgTop
@@ -428,6 +429,53 @@ export function renderGame(ctx, state, width, height) {
     }
     ctx.textAlign = 'left'
     ctx.textBaseline = 'alphabetic'
+  } else if (isCore) {
+    // Damaged oxygen chambers & large futuristic core generators
+    const chambers = [
+      { x: 460, y: 260, r: 28 },
+      { x: 1120, y: 420, r: 28 },
+      { x: 1480, y: 920, r: 28 },
+    ]
+    for (const c of chambers) {
+      ctx.save()
+      ctx.translate(c.x, c.y)
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.16)'
+      ctx.beginPath()
+      ctx.arc(0, 0, c.r, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.strokeStyle = '#fb7185'
+      ctx.lineWidth = 2
+      ctx.stroke()
+      // Cracked glass line
+      ctx.strokeStyle = '#e2e8f0'
+      ctx.lineWidth = 1.5
+      ctx.beginPath()
+      ctx.moveTo(-12, -10)
+      ctx.lineTo(2, 0)
+      ctx.lineTo(-4, 14)
+      ctx.stroke()
+      ctx.restore()
+    }
+
+    const coreGens = [
+      { x: 760, y: 760, w: 92, h: 66 },
+      { x: 1380, y: 320, w: 92, h: 66 },
+    ]
+    for (const g of coreGens) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)'
+      ctx.fillRect(g.x + 6, g.y + 6, g.w, g.h)
+      ctx.fillStyle = '#2d0b1a'
+      ctx.fillRect(g.x, g.y, g.w, g.h)
+      ctx.strokeStyle = '#fb7185'
+      ctx.lineWidth = 2
+      ctx.strokeRect(g.x, g.y, g.w, g.h)
+      // Glowing reactor core
+      const corePulse = 0.6 + 0.4 * Math.sin(time * 5)
+      ctx.fillStyle = `rgba(244, 63, 94, ${corePulse})`
+      ctx.beginPath()
+      ctx.arc(g.x + g.w / 2, g.y + g.h / 2, 16, 0, Math.PI * 2)
+      ctx.fill()
+    }
   }
 
   // Damaged floor panels & small pieces of debris (clean, non-blocking)
@@ -649,7 +697,9 @@ export function renderGame(ctx, state, width, height) {
 
     ctx.fillStyle = isIndustrial
       ? `rgba(251, 146, 60, ${0.65 + 0.35 * emergencyPulse})`
-      : `rgba(125, 211, 252, ${0.6 + 0.4 * emergencyPulse})`
+      : isCore
+        ? `rgba(251, 113, 133, ${0.65 + 0.35 * emergencyPulse})`
+        : `rgba(125, 211, 252, ${0.6 + 0.4 * emergencyPulse})`
     ctx.beginPath()
     ctx.arc(light.x, light.y, 4, 0, Math.PI * 2)
     ctx.fill()
