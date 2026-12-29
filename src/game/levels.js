@@ -54,7 +54,7 @@ export const LEVELS = [
     subtitle: 'Sector 02 — Deeper Currents',
     worldWidth: 1800,
     worldHeight: 1200,
-    drainRate: 4.5,
+    drainRate: 5.2,
     palette: {
       bgTop: '#0f0c29',
       bgBottom: '#1f1b4d',
