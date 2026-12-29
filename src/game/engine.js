@@ -312,6 +312,26 @@ export function renderGame(ctx, state, width, height) {
       ctx.fillRect(tbl.x + 50, tbl.y + 13, 5, 7)
     }
   } else if (isIndustrial) {
+    // Zone floor markings: Storage Rooms, Machine Rooms, Damaged Production Areas
+    const zones = [
+      { x: 60, y: 60, w: 220, h: 240, label: 'STORAGE A', color: 'rgba(245, 158, 11, 0.14)' },
+      { x: 640, y: 740, w: 220, h: 380, label: 'MACHINE ROOM', color: 'rgba(249, 115, 22, 0.14)' },
+      { x: 940, y: 60, w: 220, h: 260, label: 'DAMAGED PROD.', color: 'rgba(239, 68, 68, 0.16)' },
+      { x: 1480, y: 740, w: 260, h: 360, label: 'STORAGE B', color: 'rgba(245, 158, 11, 0.14)' },
+    ]
+    for (const z of zones) {
+      ctx.fillStyle = z.color
+      ctx.fillRect(z.x, z.y, z.w, z.h)
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)'
+      ctx.setLineDash([8, 6])
+      ctx.lineWidth = 2
+      ctx.strokeRect(z.x, z.y, z.w, z.h)
+      ctx.setLineDash([])
+      ctx.fillStyle = 'rgba(253, 186, 116, 0.55)'
+      ctx.font = 'bold 12px Inter, sans-serif'
+      ctx.fillText(z.label, z.x + 12, z.y + 22)
+    }
+
     // Large industrial machinery (turbines / generators)
     const machines = [
       { x: 180, y: 340, w: 80, h: 64 },
