@@ -40,11 +40,16 @@ export default function App() {
     const handleKeyUp = (e) => {
       keysRef.current.delete(e.code)
     }
+    const handleBlur = () => {
+      keysRef.current.clear()
+    }
     window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('keyup', handleKeyUp)
+    window.addEventListener('blur', handleBlur)
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('keyup', handleKeyUp)
+      window.removeEventListener('blur', handleBlur)
     }
   }, [])
 
