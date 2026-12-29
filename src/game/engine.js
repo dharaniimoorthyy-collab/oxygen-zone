@@ -357,6 +357,51 @@ export function renderGame(ctx, state, width, height) {
       ctx.strokeStyle = '#fb923c'
       ctx.stroke()
     }
+
+    // Broken pipes & animated steam effects
+    const pipes = [
+      { x: 340, y: 260, w: 68, h: 12 },
+      { x: 920, y: 520, w: 74, h: 12 },
+      { x: 1220, y: 280, w: 64, h: 12 },
+    ]
+    for (let i = 0; i < pipes.length; i++) {
+      const p = pipes[i]
+      ctx.fillStyle = '#78350f'
+      ctx.fillRect(p.x, p.y, p.w, p.h)
+      ctx.strokeStyle = '#b45309'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(p.x, p.y, p.w, p.h)
+
+      // Animated steam puff from broken pipe end
+      const steamPhase = (time * 1.4 + i * 0.7) % 1
+      const sx = p.x + p.w + steamPhase * 26
+      const sy = p.y + p.h / 2 - steamPhase * 18
+      ctx.fillStyle = `rgba(226, 232, 240, ${(1 - steamPhase) * 0.35})`
+      ctx.beginPath()
+      ctx.arc(sx, sy, 6 + steamPhase * 14, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Rusty metal panels & emergency warning signs
+    const signs = [
+      { x: 310, y: 120, text: 'CAUTION' },
+      { x: 890, y: 220, text: 'HIGH TEMP' },
+      { x: 1430, y: 560, text: 'DANGER' },
+    ]
+    for (const s of signs) {
+      ctx.fillStyle = '#facc15'
+      ctx.fillRect(s.x, s.y, 58, 18)
+      ctx.strokeStyle = '#0c0a09'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(s.x, s.y, 58, 18)
+      ctx.fillStyle = '#0c0a09'
+      ctx.font = 'bold 9px Inter, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(s.text, s.x + 29, s.y + 9)
+    }
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'alphabetic'
   }
 
   // Damaged floor panels & small pieces of debris (clean, non-blocking)
