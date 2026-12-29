@@ -1026,5 +1026,26 @@ export function renderGame(ctx, state, width, height) {
   ctx.fill()
   ctx.restore()
 
+  // Directional exit indicator once all Data Cores are collected
+  if (allCores) {
+    const dx = level.exit.x - player.x
+    const dy = level.exit.y - player.y
+    const dist = Math.hypot(dx, dy)
+    if (dist > 90) {
+      const exitAngle = Math.atan2(dy, dx)
+      ctx.save()
+      ctx.translate(player.x + Math.cos(exitAngle) * 34, player.y + Math.sin(exitAngle) * 34)
+      ctx.rotate(exitAngle)
+      ctx.fillStyle = '#34d399'
+      ctx.beginPath()
+      ctx.moveTo(8, 0)
+      ctx.lineTo(-5, -5)
+      ctx.lineTo(-5, 5)
+      ctx.closePath()
+      ctx.fill()
+      ctx.restore()
+    }
+  }
+
   ctx.restore()
 }
