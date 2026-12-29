@@ -125,11 +125,17 @@ export function updateGameState(state, keys, dt, callbacks) {
   // Oxygen drain
   state.oxygen = Math.max(0, state.oxygen - level.drainRate * dt)
 
-  // Gentle oxygen drain if standing inside a steam leak area (no sudden burst)
+  // Gentle oxygen drain if standing inside a steam leak or fixed electrical spark zone
   for (const leak of level.steamLeaks || []) {
     const dist = Math.hypot(player.x - leak.x, player.y - leak.y)
     if (dist < player.r + leak.r) {
       state.oxygen = Math.max(0, state.oxygen - 4 * dt)
+    }
+  }
+  for (const spark of level.sparkZones || []) {
+    const dist = Math.hypot(player.x - spark.x, player.y - spark.y)
+    if (dist < player.r + spark.r) {
+      state.oxygen = Math.max(0, state.oxygen - 6 * dt)
     }
   }
 
@@ -852,6 +858,35 @@ export function renderGame(ctx, state, width, height) {
       ctx.beginPath()
       ctx.arc((j - 1) * 10, -phase * 24, 8 + phase * 14, 0, Math.PI * 2)
       ctx.fill()
+    }
+    ctx.restore()
+  }
+
+  // Fixed electrical spark zones (easy to recognize and avoid)
+  for (let i = 0; i < (level.sparkZones || []).length; i++) {
+    const sz = level.sparkZones[i]
+    ctx.save()
+    ctx.translate(sz.x, sz.y)
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.14)'
+    ctx.beginPath()
+    ctx.arc(0, 0, sz.r, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#facc15'
+    ctx.setLineDash([6, 4])
+    ctx.lineWidth = 2
+    ctx.stroke()
+    ctx.setLineDash([])
+
+    // Crackling electrical arcs
+    ctx.strokeStyle = '#fef08a'
+    ctx.lineWidth = 1.8
+    for (let k = 0; k < 2; k++) {
+      const a = time * 4 + i + k * Math.PI
+      ctx.beginPath()
+      ctx.moveTo(Math.cos(a) * 6, Math.sin(a) * 6)
+      ctx.lineTo(Math.cos(a + 0.4) * (sz.r * 0.6), Math.sin(a + 0.4) * (sz.r * 0.6))
+      ctx.lineTo(Math.cos(a) * (sz.r * 0.85), Math.sin(a) * (sz.r * 0.85))
+      ctx.stroke()
     }
     ctx.restore()
   }

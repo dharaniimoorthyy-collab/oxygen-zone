@@ -175,5 +175,10 @@ export const LEVELS = [
       { x: 860, y: 280, w: 96, h: 24, type: 'pipe' },
       { x: 1700, y: 820, w: 26, h: 96, type: 'beam' },
     ],
+    sparkZones: [
+      { x: 420, y: 760, r: 34 },
+      { x: 1120, y: 360, r: 36 },
+      { x: 1500, y: 740, r: 34 },
+    ],
   },
 ]
