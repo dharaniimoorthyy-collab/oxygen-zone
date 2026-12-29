@@ -272,11 +272,58 @@ export function renderGame(ctx, state, width, height) {
     ctx.strokeStyle = '#94a3b8'
     ctx.lineWidth = 1.5
     ctx.strokeRect(tbl.x, tbl.y, tbl.w, tbl.h)
-    // Lab equipment / monitor silhouette
+    // Lab equipment / broken computer monitor silhouette
     ctx.fillStyle = '#1e293b'
     ctx.fillRect(tbl.x + 10, tbl.y + 6, 18, 12)
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.5)'
+    // Cracked screen with dim flickering cyan line
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'
     ctx.fillRect(tbl.x + 12, tbl.y + 8, 14, 8)
+    ctx.strokeStyle = '#0f172a'
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.moveTo(tbl.x + 13, tbl.y + 8)
+    ctx.lineTo(tbl.x + 22, tbl.y + 15)
+    ctx.stroke()
+
+    // Scattered scientific equipment (beakers / vials) on table
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.65)'
+    ctx.fillRect(tbl.x + 40, tbl.y + 10, 6, 10)
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.65)'
+    ctx.fillRect(tbl.x + 50, tbl.y + 13, 5, 7)
+  }
+
+  // Damaged floor panels & small pieces of debris (clean, non-blocking)
+  const debrisSpots = [
+    { x: level.spawn.x + 40, y: level.spawn.y + 70, type: 'panel' },
+    { x: level.worldWidth * 0.25, y: level.worldHeight * 0.65, type: 'debris' },
+    { x: level.worldWidth * 0.48, y: level.worldHeight * 0.45, type: 'panel' },
+    { x: level.worldWidth * 0.75, y: level.worldHeight * 0.3, type: 'debris' },
+    { x: level.exit.x - 70, y: level.exit.y + 45, type: 'panel' },
+  ]
+  for (const spot of debrisSpots) {
+    if (spot.type === 'panel') {
+      ctx.save()
+      ctx.translate(spot.x, spot.y)
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(-16, -12, 32, 24)
+      ctx.strokeStyle = '#475569'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(-16, -12, 32, 24)
+      // Exposed wiring
+      ctx.strokeStyle = '#38bdf8'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(-10, -4)
+      ctx.lineTo(6, 4)
+      ctx.stroke()
+      ctx.restore()
+    } else {
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.55)'
+      ctx.fillRect(spot.x - 8, spot.y - 4, 7, 4)
+      ctx.fillRect(spot.x + 4, spot.y + 2, 5, 5)
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.45)'
+      ctx.fillRect(spot.x - 2, spot.y + 6, 4, 3)
+    }
   }
 
   // Glass walls with metallic frames & specular reflections
