@@ -210,11 +210,8 @@ export function renderGame(ctx, state, width, height) {
   const { level, player, camera, time } = state
   const { palette } = level
 
-  // Background gradient
-  const grad = ctx.createLinearGradient(0, 0, 0, height)
-  grad.addColorStop(0, palette.bgTop)
-  grad.addColorStop(1, palette.bgBottom)
-  ctx.fillStyle = grad
+  // Abandoned futuristic laboratory background
+  ctx.fillStyle = '#0b1320'
   ctx.fillRect(0, 0, width, height)
 
   ctx.save()
@@ -228,8 +225,8 @@ export function renderGame(ctx, state, width, height) {
   )
   ctx.translate(-camX, -camY)
 
-  // Detailed facility floor tiles & rivets
-  const tileSize = 80
+  // White and grey tiled laboratory floor
+  const tileSize = 64
   const startX = Math.floor(camX / tileSize) * tileSize
   const endX = Math.min(level.worldWidth, camX + width + tileSize)
   const startY = Math.floor(camY / tileSize) * tileSize
@@ -237,55 +234,67 @@ export function renderGame(ctx, state, width, height) {
 
   for (let x = startX; x < endX; x += tileSize) {
     for (let y = startY; y < endY; y += tileSize) {
-      const isAlt = ((x / tileSize + y / tileSize) & 1) === 0
-      ctx.fillStyle = isAlt
-        ? 'rgba(255, 255, 255, 0.025)'
-        : 'rgba(0, 0, 0, 0.14)'
-      ctx.fillRect(x + 2, y + 2, tileSize - 4, tileSize - 4)
+      const isWhite = ((x / tileSize + y / tileSize) & 1) === 0
+      ctx.fillStyle = isWhite ? '#cbd5e1' : '#94a3b8'
+      ctx.fillRect(x, y, tileSize, tileSize)
 
-      // Subtle inner plate seam
-      ctx.strokeStyle = palette.grid
+      // Grout / tile seam
+      ctx.strokeStyle = '#64748b'
       ctx.lineWidth = 1
-      ctx.strokeRect(x + 1, y + 1, tileSize - 2, tileSize - 2)
-
-      // Corner rivets
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.16)'
-      ctx.fillRect(x + 6, y + 6, 2, 2)
-      ctx.fillRect(x + tileSize - 8, y + 6, 2, 2)
-      ctx.fillRect(x + 6, y + tileSize - 8, 2, 2)
-      ctx.fillRect(x + tileSize - 8, y + tileSize - 8, 2, 2)
+      ctx.strokeRect(x, y, tileSize, tileSize)
     }
   }
 
+  // Subtle abandoned lab dim overlay so glowing items & blue emergency lights pop
+  ctx.fillStyle = 'rgba(7, 14, 28, 0.58)'
+  ctx.fillRect(camX, camY, width, height)
+
   // Room boundaries (reinforced perimeter frame)
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)'
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)'
   ctx.lineWidth = 14
   ctx.strokeRect(7, 7, level.worldWidth - 14, level.worldHeight - 14)
-  ctx.strokeStyle = palette.wallBorder
+  ctx.strokeStyle = '#38bdf8'
   ctx.lineWidth = 3
   ctx.strokeRect(0, 0, level.worldWidth, level.worldHeight)
 
-  // Detailed bulkhead walls
+  // Laboratory tables (decorative abandoned lab benches)
+  const labTables = [
+    { x: level.spawn.x + 90, y: level.spawn.y - 40, w: 72, h: 32 },
+    { x: level.worldWidth * 0.35, y: level.worldHeight * 0.28, w: 84, h: 34 },
+    { x: level.worldWidth * 0.62, y: level.worldHeight * 0.72, w: 84, h: 34 },
+    { x: level.exit.x - 120, y: level.exit.y - 50, w: 72, h: 32 },
+  ]
+  for (const tbl of labTables) {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
+    ctx.fillRect(tbl.x + 4, tbl.y + 4, tbl.w, tbl.h)
+    ctx.fillStyle = '#475569'
+    ctx.fillRect(tbl.x, tbl.y, tbl.w, tbl.h)
+    ctx.strokeStyle = '#94a3b8'
+    ctx.lineWidth = 1.5
+    ctx.strokeRect(tbl.x, tbl.y, tbl.w, tbl.h)
+    // Lab equipment / monitor silhouette
+    ctx.fillStyle = '#1e293b'
+    ctx.fillRect(tbl.x + 10, tbl.y + 6, 18, 12)
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.5)'
+    ctx.fillRect(tbl.x + 12, tbl.y + 8, 14, 8)
+  }
+
+  // Glass walls with metallic frames & specular reflections
   for (const wall of level.walls) {
     // Drop shadow
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)'
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
     ctx.fillRect(wall.x + 6, wall.y + 6, wall.w, wall.h)
 
-    // Base bulkhead
-    ctx.fillStyle = palette.wall
+    // Translucent cyan-tinted glass body
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.22)'
     ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
 
-    // Inner recessed panel
-    if (wall.w > 16 && wall.h > 16) {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)'
-      ctx.fillRect(wall.x + 6, wall.y + 6, wall.w - 12, wall.h - 12)
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'
-      ctx.lineWidth = 1
-      ctx.strokeRect(wall.x + 6, wall.y + 6, wall.w - 12, wall.h - 12)
-    }
+    // Specular glass highlight stripe
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.18)'
+    ctx.fillRect(wall.x + 4, wall.y + 4, Math.max(4, wall.w * 0.25), wall.h - 8)
 
-    // Outer metallic trim
-    ctx.strokeStyle = palette.wallBorder
+    // Metallic frame border
+    ctx.strokeStyle = '#7dd3fc'
     ctx.lineWidth = 2
     ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
   }
