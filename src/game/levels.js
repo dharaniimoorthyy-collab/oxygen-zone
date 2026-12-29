@@ -171,6 +171,9 @@ export const LEVELS = [
       { x: 800, y: 520, w: 82, h: 58, type: 'machine' },
       { x: 1140, y: 740, w: 78, h: 56, type: 'generator' },
       { x: 1440, y: 480, w: 82, h: 58, type: 'machine' },
+      { x: 520, y: 880, w: 26, h: 96, type: 'beam' },
+      { x: 860, y: 280, w: 96, h: 24, type: 'pipe' },
+      { x: 1700, y: 820, w: 26, h: 96, type: 'beam' },
     ],
   },
 ]
