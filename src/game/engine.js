@@ -255,7 +255,24 @@ export function renderGame(ctx, state, width, height) {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.16)'
         ctx.fillRect(x + 5, y + 5, 2, 2)
         ctx.fillRect(x + tileSize - 7, y + tileSize - 7, 2, 2)
-      } else {
+      } else if (obs.type === 'generator' || obs.type === 'machine') {
+      // Solid damaged generator / industrial machine
+      ctx.fillStyle = '#292524'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Hazard stripe
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
+      // Turbine / coil core
+      ctx.beginPath()
+      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
+      ctx.fillStyle = '#44403c'
+      ctx.fill()
+      ctx.strokeStyle = '#fb923c'
+      ctx.stroke()
+    } else {
         ctx.fillStyle = isAlt ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.16)'
         ctx.fillRect(x, y, tileSize, tileSize)
         ctx.strokeStyle = palette.grid
@@ -429,6 +446,23 @@ export function renderGame(ctx, state, width, height) {
       ctx.lineTo(6, 4)
       ctx.stroke()
       ctx.restore()
+    } else if (obs.type === 'generator' || obs.type === 'machine') {
+      // Solid damaged generator / industrial machine
+      ctx.fillStyle = '#292524'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Hazard stripe
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
+      // Turbine / coil core
+      ctx.beginPath()
+      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
+      ctx.fillStyle = '#44403c'
+      ctx.fill()
+      ctx.strokeStyle = '#fb923c'
+      ctx.stroke()
     } else {
       ctx.fillStyle = 'rgba(148, 163, 184, 0.55)'
       ctx.fillRect(spot.x - 8, spot.y - 4, 7, 4)
@@ -475,6 +509,23 @@ export function renderGame(ctx, state, width, height) {
       ctx.fillStyle = '#f59e0b'
       ctx.fillRect(obs.x + 4, obs.y + 8, obs.w - 8, 6)
       ctx.fillRect(obs.x + 4, obs.y + obs.h - 14, obs.w - 8, 6)
+    } else if (obs.type === 'generator' || obs.type === 'machine') {
+      // Solid damaged generator / industrial machine
+      ctx.fillStyle = '#292524'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Hazard stripe
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
+      // Turbine / coil core
+      ctx.beginPath()
+      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
+      ctx.fillStyle = '#44403c'
+      ctx.fill()
+      ctx.strokeStyle = '#fb923c'
+      ctx.stroke()
     } else {
       // Broken table
       ctx.fillStyle = '#475569'
@@ -515,6 +566,23 @@ export function renderGame(ctx, state, width, height) {
       ctx.strokeStyle = '#d97706'
       ctx.lineWidth = 2
       ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+    } else if (obs.type === 'generator' || obs.type === 'machine') {
+      // Solid damaged generator / industrial machine
+      ctx.fillStyle = '#292524'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Hazard stripe
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
+      // Turbine / coil core
+      ctx.beginPath()
+      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
+      ctx.fillStyle = '#44403c'
+      ctx.fill()
+      ctx.strokeStyle = '#fb923c'
+      ctx.stroke()
     } else {
       ctx.fillStyle = palette.wall
       ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
@@ -543,6 +611,23 @@ export function renderGame(ctx, state, width, height) {
       rad.addColorStop(0, isOrange ? `rgba(249, 115, 22, ${0.32 * emergencyPulse})` : `rgba(250, 204, 21, ${0.32 * emergencyPulse})`)
       rad.addColorStop(0.5, isOrange ? `rgba(234, 88, 12, ${0.12 * emergencyPulse})` : `rgba(234, 179, 8, ${0.12 * emergencyPulse})`)
       rad.addColorStop(1, 'rgba(234, 88, 12, 0)')
+    } else if (obs.type === 'generator' || obs.type === 'machine') {
+      // Solid damaged generator / industrial machine
+      ctx.fillStyle = '#292524'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = obs.type === 'generator' ? '#f59e0b' : '#b45309'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Hazard stripe
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(obs.x + 6, obs.y + 6, obs.w - 12, 5)
+      // Turbine / coil core
+      ctx.beginPath()
+      ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 5, 11, 0, Math.PI * 2)
+      ctx.fillStyle = '#44403c'
+      ctx.fill()
+      ctx.strokeStyle = '#fb923c'
+      ctx.stroke()
     } else {
       rad.addColorStop(0, `rgba(56, 189, 248, ${0.26 * emergencyPulse})`)
       rad.addColorStop(0.5, `rgba(14, 165, 233, ${0.1 * emergencyPulse})`)
