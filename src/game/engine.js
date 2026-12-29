@@ -211,8 +211,11 @@ export function renderGame(ctx, state, width, height) {
   const { level, player, camera, time } = state
   const { palette } = level
 
-  // Abandoned futuristic laboratory background
-  ctx.fillStyle = '#0b1320'
+  const isLab = level.id === 1
+  const isIndustrial = level.id === 2
+
+  // Background
+  ctx.fillStyle = isLab ? '#0b1320' : isIndustrial ? '#0c0a09' : palette.bgTop
   ctx.fillRect(0, 0, width, height)
 
   ctx.save()
@@ -226,7 +229,7 @@ export function renderGame(ctx, state, width, height) {
   )
   ctx.translate(-camX, -camY)
 
-  // White and grey tiled laboratory floor
+  // Floor tiles
   const tileSize = 64
   const startX = Math.floor(camX / tileSize) * tileSize
   const endX = Math.min(level.worldWidth, camX + width + tileSize)
@@ -235,62 +238,105 @@ export function renderGame(ctx, state, width, height) {
 
   for (let x = startX; x < endX; x += tileSize) {
     for (let y = startY; y < endY; y += tileSize) {
-      const isWhite = ((x / tileSize + y / tileSize) & 1) === 0
-      ctx.fillStyle = isWhite ? '#cbd5e1' : '#94a3b8'
-      ctx.fillRect(x, y, tileSize, tileSize)
-
-      // Grout / tile seam
-      ctx.strokeStyle = '#64748b'
-      ctx.lineWidth = 1
-      ctx.strokeRect(x, y, tileSize, tileSize)
+      const isAlt = ((x / tileSize + y / tileSize) & 1) === 0
+      if (isLab) {
+        ctx.fillStyle = isAlt ? '#cbd5e1' : '#94a3b8'
+        ctx.fillRect(x, y, tileSize, tileSize)
+        ctx.strokeStyle = '#64748b'
+        ctx.lineWidth = 1
+        ctx.strokeRect(x, y, tileSize, tileSize)
+      } else if (isIndustrial) {
+        // Dark metallic floor plates with rivets
+        ctx.fillStyle = isAlt ? '#1c1917' : '#292524'
+        ctx.fillRect(x, y, tileSize, tileSize)
+        ctx.strokeStyle = '#44403c'
+        ctx.lineWidth = 1
+        ctx.strokeRect(x + 1, y + 1, tileSize - 2, tileSize - 2)
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.16)'
+        ctx.fillRect(x + 5, y + 5, 2, 2)
+        ctx.fillRect(x + tileSize - 7, y + tileSize - 7, 2, 2)
+      } else {
+        ctx.fillStyle = isAlt ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.16)'
+        ctx.fillRect(x, y, tileSize, tileSize)
+        ctx.strokeStyle = palette.grid
+        ctx.lineWidth = 1
+        ctx.strokeRect(x, y, tileSize, tileSize)
+      }
     }
   }
 
-  // Subtle abandoned lab dim overlay so glowing items & blue emergency lights pop
-  ctx.fillStyle = 'rgba(7, 14, 28, 0.58)'
-  ctx.fillRect(camX, camY, width, height)
+  if (isLab) {
+    // Subtle abandoned lab dim overlay so glowing items & blue emergency lights pop
+    ctx.fillStyle = 'rgba(7, 14, 28, 0.58)'
+    ctx.fillRect(camX, camY, width, height)
+  }
 
   // Room boundaries (reinforced perimeter frame)
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)'
+  const borderColor = isIndustrial ? '#f59e0b' : isLab ? '#38bdf8' : palette.wallBorder
+  ctx.strokeStyle = isIndustrial ? 'rgba(245, 158, 11, 0.25)' : 'rgba(56, 189, 248, 0.3)'
   ctx.lineWidth = 14
   ctx.strokeRect(7, 7, level.worldWidth - 14, level.worldHeight - 14)
-  ctx.strokeStyle = '#38bdf8'
+  ctx.strokeStyle = borderColor
   ctx.lineWidth = 3
   ctx.strokeRect(0, 0, level.worldWidth, level.worldHeight)
 
-  // Laboratory tables (decorative abandoned lab benches)
-  const labTables = [
-    { x: level.spawn.x + 90, y: level.spawn.y - 40, w: 72, h: 32 },
-    { x: level.worldWidth * 0.35, y: level.worldHeight * 0.28, w: 84, h: 34 },
-    { x: level.worldWidth * 0.62, y: level.worldHeight * 0.72, w: 84, h: 34 },
-    { x: level.exit.x - 120, y: level.exit.y - 50, w: 72, h: 32 },
-  ]
-  for (const tbl of labTables) {
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
-    ctx.fillRect(tbl.x + 4, tbl.y + 4, tbl.w, tbl.h)
-    ctx.fillStyle = '#475569'
-    ctx.fillRect(tbl.x, tbl.y, tbl.w, tbl.h)
-    ctx.strokeStyle = '#94a3b8'
-    ctx.lineWidth = 1.5
-    ctx.strokeRect(tbl.x, tbl.y, tbl.w, tbl.h)
-    // Lab equipment / broken computer monitor silhouette
-    ctx.fillStyle = '#1e293b'
-    ctx.fillRect(tbl.x + 10, tbl.y + 6, 18, 12)
-    // Cracked screen with dim flickering cyan line
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'
-    ctx.fillRect(tbl.x + 12, tbl.y + 8, 14, 8)
-    ctx.strokeStyle = '#0f172a'
-    ctx.lineWidth = 1
-    ctx.beginPath()
-    ctx.moveTo(tbl.x + 13, tbl.y + 8)
-    ctx.lineTo(tbl.x + 22, tbl.y + 15)
-    ctx.stroke()
-
-    // Scattered scientific equipment (beakers / vials) on table
-    ctx.fillStyle = 'rgba(52, 211, 153, 0.65)'
-    ctx.fillRect(tbl.x + 40, tbl.y + 10, 6, 10)
-    ctx.fillStyle = 'rgba(250, 204, 21, 0.65)'
-    ctx.fillRect(tbl.x + 50, tbl.y + 13, 5, 7)
+  // Level-specific props (Lab tables vs Large industrial machinery)
+  if (isLab) {
+    const labTables = [
+      { x: level.spawn.x + 90, y: level.spawn.y - 40, w: 72, h: 32 },
+      { x: level.worldWidth * 0.35, y: level.worldHeight * 0.28, w: 84, h: 34 },
+      { x: level.worldWidth * 0.62, y: level.worldHeight * 0.72, w: 84, h: 34 },
+      { x: level.exit.x - 120, y: level.exit.y - 50, w: 72, h: 32 },
+    ]
+    for (const tbl of labTables) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
+      ctx.fillRect(tbl.x + 4, tbl.y + 4, tbl.w, tbl.h)
+      ctx.fillStyle = '#475569'
+      ctx.fillRect(tbl.x, tbl.y, tbl.w, tbl.h)
+      ctx.strokeStyle = '#94a3b8'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(tbl.x, tbl.y, tbl.w, tbl.h)
+      ctx.fillStyle = '#1e293b'
+      ctx.fillRect(tbl.x + 10, tbl.y + 6, 18, 12)
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'
+      ctx.fillRect(tbl.x + 12, tbl.y + 8, 14, 8)
+      ctx.strokeStyle = '#0f172a'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(tbl.x + 13, tbl.y + 8)
+      ctx.lineTo(tbl.x + 22, tbl.y + 15)
+      ctx.stroke()
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.65)'
+      ctx.fillRect(tbl.x + 40, tbl.y + 10, 6, 10)
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.65)'
+      ctx.fillRect(tbl.x + 50, tbl.y + 13, 5, 7)
+    }
+  } else if (isIndustrial) {
+    // Large industrial machinery (turbines / generators)
+    const machines = [
+      { x: 180, y: 340, w: 80, h: 64 },
+      { x: 720, y: 820, w: 96, h: 64 },
+      { x: 1020, y: 340, w: 88, h: 64 },
+      { x: 1560, y: 820, w: 84, h: 64 },
+    ]
+    for (const m of machines) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)'
+      ctx.fillRect(m.x + 6, m.y + 6, m.w, m.h)
+      ctx.fillStyle = '#292524'
+      ctx.fillRect(m.x, m.y, m.w, m.h)
+      ctx.strokeStyle = '#b45309'
+      ctx.lineWidth = 2
+      ctx.strokeRect(m.x, m.y, m.w, m.h)
+      // Turbine core & hazard stripe
+      ctx.fillStyle = '#f59e0b'
+      ctx.fillRect(m.x + 8, m.y + 8, m.w - 16, 6)
+      ctx.beginPath()
+      ctx.arc(m.x + m.w / 2, m.y + m.h / 2 + 6, 14, 0, Math.PI * 2)
+      ctx.fillStyle = '#44403c'
+      ctx.fill()
+      ctx.strokeStyle = '#fb923c'
+      ctx.stroke()
+    }
   }
 
   // Damaged floor panels & small pieces of debris (clean, non-blocking)
@@ -363,27 +409,38 @@ export function renderGame(ctx, state, width, height) {
     }
   }
 
-  // Glass walls with metallic frames & specular reflections
+  // Walls (glass walls for Lab, rusty bulkhead walls for Industrial, else palette)
   for (const wall of level.walls) {
-    // Drop shadow
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.38)'
     ctx.fillRect(wall.x + 6, wall.y + 6, wall.w, wall.h)
 
-    // Translucent cyan-tinted glass body
-    ctx.fillStyle = 'rgba(125, 211, 252, 0.22)'
-    ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
-
-    // Specular glass highlight stripe
-    ctx.fillStyle = 'rgba(224, 242, 254, 0.18)'
-    ctx.fillRect(wall.x + 4, wall.y + 4, Math.max(4, wall.w * 0.25), wall.h - 8)
-
-    // Metallic frame border
-    ctx.strokeStyle = '#7dd3fc'
-    ctx.lineWidth = 2
-    ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+    if (isLab) {
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.22)'
+      ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.18)'
+      ctx.fillRect(wall.x + 4, wall.y + 4, Math.max(4, wall.w * 0.25), wall.h - 8)
+      ctx.strokeStyle = '#7dd3fc'
+      ctx.lineWidth = 2
+      ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+    } else if (isIndustrial) {
+      // Rusty oxidized metal walls
+      ctx.fillStyle = '#451a03'
+      ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
+      ctx.fillStyle = 'rgba(180, 83, 9, 0.35)'
+      ctx.fillRect(wall.x + 5, wall.y + 5, Math.max(2, wall.w - 10), Math.max(2, wall.h - 10))
+      ctx.strokeStyle = '#d97706'
+      ctx.lineWidth = 2
+      ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+    } else {
+      ctx.fillStyle = palette.wall
+      ctx.fillRect(wall.x, wall.y, wall.w, wall.h)
+      ctx.strokeStyle = palette.wallBorder
+      ctx.lineWidth = 2
+      ctx.strokeRect(wall.x, wall.y, wall.w, wall.h)
+    }
   }
 
-  // Blue emergency lighting along room perimeter & walls
+  // Emergency / Warning lighting (Blue for Lab, Orange/Yellow for Industrial)
   const emergencyPulse = 0.55 + 0.45 * Math.sin(time * 3.2)
   const lightPositions = [
     { x: level.spawn.x, y: 24 },
@@ -394,18 +451,27 @@ export function renderGame(ctx, state, width, height) {
     { x: level.worldWidth * 0.5, y: level.worldHeight - 24 },
     { x: level.exit.x, y: level.exit.y },
   ]
-  for (const light of lightPositions) {
+  for (let i = 0; i < lightPositions.length; i++) {
+    const light = lightPositions[i]
     const rad = ctx.createRadialGradient(light.x, light.y, 4, light.x, light.y, 170)
-    rad.addColorStop(0, `rgba(56, 189, 248, ${0.26 * emergencyPulse})`)
-    rad.addColorStop(0.5, `rgba(14, 165, 233, ${0.1 * emergencyPulse})`)
-    rad.addColorStop(1, 'rgba(14, 165, 233, 0)')
+    if (isIndustrial) {
+      const isOrange = i % 2 === 0
+      rad.addColorStop(0, isOrange ? `rgba(249, 115, 22, ${0.32 * emergencyPulse})` : `rgba(250, 204, 21, ${0.32 * emergencyPulse})`)
+      rad.addColorStop(0.5, isOrange ? `rgba(234, 88, 12, ${0.12 * emergencyPulse})` : `rgba(234, 179, 8, ${0.12 * emergencyPulse})`)
+      rad.addColorStop(1, 'rgba(234, 88, 12, 0)')
+    } else {
+      rad.addColorStop(0, `rgba(56, 189, 248, ${0.26 * emergencyPulse})`)
+      rad.addColorStop(0.5, `rgba(14, 165, 233, ${0.1 * emergencyPulse})`)
+      rad.addColorStop(1, 'rgba(14, 165, 233, 0)')
+    }
     ctx.fillStyle = rad
     ctx.beginPath()
     ctx.arc(light.x, light.y, 170, 0, Math.PI * 2)
     ctx.fill()
 
-    // Emergency light fixture dot
-    ctx.fillStyle = `rgba(125, 211, 252, ${0.6 + 0.4 * emergencyPulse})`
+    ctx.fillStyle = isIndustrial
+      ? `rgba(251, 146, 60, ${0.65 + 0.35 * emergencyPulse})`
+      : `rgba(125, 211, 252, ${0.6 + 0.4 * emergencyPulse})`
     ctx.beginPath()
     ctx.arc(light.x, light.y, 4, 0, Math.PI * 2)
     ctx.fill()
