@@ -88,28 +88,29 @@ export function updateGameState(state, keys, dt, callbacks) {
     player.angle = Math.atan2(player.vy, player.vx)
   }
 
-  // Move X + wall collision
+  // Move X + wall & obstacle collision
   const nextX = Math.max(
     player.r,
     Math.min(level.worldWidth - player.r, player.x + player.vx * dt)
   )
+  const colliders = [...level.walls, ...(level.obstacles || [])]
   let hitX = false
-  for (const wall of level.walls) {
-    if (circleRectCollide(nextX, player.y, player.r, wall)) {
+  for (const rect of colliders) {
+    if (circleRectCollide(nextX, player.y, player.r, rect)) {
       hitX = true
       break
     }
   }
   if (!hitX) player.x = nextX
 
-  // Move Y + wall collision
+  // Move Y + wall & obstacle collision
   const nextY = Math.max(
     player.r,
     Math.min(level.worldHeight - player.r, player.y + player.vy * dt)
   )
   let hitY = false
-  for (const wall of level.walls) {
-    if (circleRectCollide(player.x, nextY, player.r, wall)) {
+  for (const rect of colliders) {
+    if (circleRectCollide(player.x, nextY, player.r, rect)) {
       hitY = true
       break
     }
@@ -323,6 +324,42 @@ export function renderGame(ctx, state, width, height) {
       ctx.fillRect(spot.x + 4, spot.y + 2, 5, 5)
       ctx.fillStyle = 'rgba(125, 211, 252, 0.45)'
       ctx.fillRect(spot.x - 2, spot.y + 6, 4, 3)
+    }
+  }
+
+  // Solid obstacles (scattered boxes & broken tables)
+  for (const obs of level.obstacles || []) {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
+    ctx.fillRect(obs.x + 4, obs.y + 4, obs.w, obs.h)
+
+    if (obs.type === 'box') {
+      ctx.fillStyle = '#334155'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#64748b'
+      ctx.lineWidth = 2
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Cross brace on crate
+      ctx.beginPath()
+      ctx.moveTo(obs.x + 4, obs.y + 4)
+      ctx.lineTo(obs.x + obs.w - 4, obs.y + obs.h - 4)
+      ctx.moveTo(obs.x + obs.w - 4, obs.y + 4)
+      ctx.lineTo(obs.x + 4, obs.y + obs.h - 4)
+      ctx.stroke()
+    } else {
+      // Broken table
+      ctx.fillStyle = '#475569'
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h)
+      ctx.strokeStyle = '#94a3b8'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h)
+      // Crack line across table
+      ctx.strokeStyle = '#0f172a'
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.moveTo(obs.x + obs.w * 0.35, obs.y)
+      ctx.lineTo(obs.x + obs.w * 0.48, obs.y + obs.h * 0.55)
+      ctx.lineTo(obs.x + obs.w * 0.4, obs.y + obs.h)
+      ctx.stroke()
     }
   }
 

@@ -44,6 +44,11 @@ export const LEVELS = [
       { x: 520, y: 520, r: 26, vx: 0, vy: 55, range: 160, originY: 520 },
       { x: 940, y: 780, r: 26, vx: 65, vy: 0, range: 140, originX: 940 },
     ],
+    obstacles: [
+      { x: 460, y: 340, w: 42, h: 42, type: 'box' },
+      { x: 840, y: 660, w: 76, h: 34, type: 'brokenTable' },
+      { x: 1340, y: 560, w: 44, h: 44, type: 'box' },
+    ],
   },
   {
     id: 2,
@@ -92,6 +97,12 @@ export const LEVELS = [
       { x: 440, y: 380, r: 28, vx: 80, vy: 0, range: 90, originX: 440 },
       { x: 740, y: 600, r: 30, vx: 0, vy: 95, range: 220, originY: 600 },
       { x: 1300, y: 580, r: 28, vx: 0, vy: -90, range: 200, originY: 580 },
+    ],
+    obstacles: [
+      { x: 420, y: 780, w: 76, h: 34, type: 'brokenTable' },
+      { x: 720, y: 360, w: 42, h: 42, type: 'box' },
+      { x: 1020, y: 760, w: 42, h: 42, type: 'box' },
+      { x: 1520, y: 420, w: 76, h: 34, type: 'brokenTable' },
     ],
   },
   {
@@ -143,6 +154,12 @@ export const LEVELS = [
       { x: 820, y: 400, r: 28, vx: 95, vy: 0, range: 110, originX: 820 },
       { x: 1140, y: 840, r: 30, vx: 0, vy: 105, range: 180, originY: 840 },
       { x: 1440, y: 420, r: 28, vx: 95, vy: 0, range: 100, originX: 1440 },
+    ],
+    obstacles: [
+      { x: 480, y: 360, w: 44, h: 44, type: 'box' },
+      { x: 800, y: 840, w: 78, h: 34, type: 'brokenTable' },
+      { x: 1120, y: 420, w: 44, h: 44, type: 'box' },
+      { x: 1420, y: 860, w: 78, h: 34, type: 'brokenTable' },
     ],
   },
 ]
